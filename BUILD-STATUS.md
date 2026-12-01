@@ -57,12 +57,25 @@ Catatan kejujuran: lawan live (5 entry "Sunpatch*") tidak bisa dinilai dari arte
 
 ## Verifikasi + Submit
 
-- [ ] `main.ts` lokal (MAKEFUN_OUTPUT_DIR=out): dossier.json terbentuk, tanpa refusal
-- [ ] Quota dicek ulang sebelum submit (can_submit true)
-- [ ] Bundle transkrip sesi ini (handed-off, parent e11e88c9, prompt-via: instruksi james 2026-11-29 09:06 WIB sapu bersih)
-- [ ] Check: semua lolos
-- [ ] Submit + verifikasi GET /api/submissions/<id>/status
+- [x] `main.ts` lokal (MAKEFUN_OUTPUT_DIR=out): dossier.json terbentuk, tanpa refusal
+- [x] Quota dicek ulang sebelum submit (can_submit true)
+- [x] Bundle transkrip sesi ini (scheduled; bundle pertama berisi 3 sesi pra-buka → dibuang, bundle ulang `--no-discover` hanya sesi build d2567001 + sesi induk 48083e9b, keduanya in-window; 1 usage row dilampirkan via muse.db)
+- [x] Check: 16 passed, 0 failed (lokal, 2×)
+- [x] Submit + verifikasi GET /api/submissions/<id>/status → stage checked
 
 ## Submission
 
-- (diisi setelah submit)
+- Submission id: `01a233bc-61a7-76e6-9722-a45221f3fe63` (entry 2 — percobaan pertama 01a233b9 ditolak server karena `thinking_reproduces`, lihat bawah)
+- Claim code: `AF-AZXXC-WD8J8-8W3JW-PCVJQ`
+- Commit: `128f7f5e4ebe4e3250a610065dd7584a69566fd2`
+- Stage (verifikasi server 2026-12-02 ~05:35 WIB): **checked**, outcome not decided yet — blind rounds, round 1 cutoff 2026-12-02T04:00:00Z.
+- Checks server: 27 pass, 0 fail (termasuk `thinking_reproduces` 99,4% authored setelah kit/ di-untrack, `thinking_in_window` semua 237 timestamp di dalam jendela, `security_audit` bersih, `repo_readme` 3 lencana kanonis lolos).
+- Riwayat percobaan: (1) 01a233b9 — ditolak `repo_readme` (README pakai shields.io, bukan 3 lencana kanonis make.fun); tidak dihitung kuota. (2) 01a233b9 ulang? — tidak; submit kedua dengan commit 14bff923 (README diperbaiki) diterima lalu **rejected** server: `thinking_reproduces` 0,2% karena `kit/` ter-commit (kit/cli/makefun.mjs 743.248 baris tak tertulis). Perbaikan: `kit/` di-untrack dari repo (tetap ada lokal untuk CLI), commit 128f7f5e, check lokal 16/16, submit ulang → 01a233bc, stage checked. Pelajaran: JANGAN pernah commit `kit/` ke repo entry — kit bukan deliverable dan menenggelamkan rasio authored di bawah 30%.
+
+## Verifikasi + Submit
+
+- [x] `main.ts` lokal (MAKEFUN_OUTPUT_DIR=out): dossier.json terbentuk, tanpa refusal
+- [x] Quota dicek ulang sebelum submit (can_submit true)
+- [x] Bundle transkrip sesi ini (scheduled, parent e11e88c9; bundle pertama berisi 3 sesi pra-buka → dibuang, bundle ulang `--no-discover` hanya sesi build d2567001 + sesi induk 48083e9b, keduanya in-window; 1 usage row dilampirkan via muse.db)
+- [x] Check: 16 passed, 0 failed (lokal, 2×)
+- [x] Submit + verifikasi GET /api/submissions/<id>/status → stage checked
